@@ -1,20 +1,10 @@
 #include "led_control.hpp"
 
-#if !ENABLE_HW_LED && ENABLE_SW_LED
-ledControl::ledControl(bridgeProtocol* bridge) {
-  Bridge = bridge;
+ledControl::ledControl(void) {
 }
-#else
-ledControl::ledControl(ledStatus* led_ptr) {
-  led = led_ptr;
-}
-#endif
 
 void ledControl::init(void) {
   built_in_led_init();
-#if ENABLE_HW_LED
-  led->init();
-#endif
 
   for(int i=0; i<LED_CTRL_NUM; i++) {
     led_controls[i].pwm_available = true;
@@ -185,14 +175,6 @@ void ledControl::write_leds(void) {
     if(i == LED_CTRL_BUILT_IN) {
       bool state = (led_controls[i].current_brightness != LED_CTRL_BRIGHTNESS_MIN);
       built_in_led_set(state);
-    } else {
-#if !ENABLE_HW_LED && ENABLE_SW_LED
-      send_bridge_led_control();
-      i+=3;
-#else
-      uint16_t led_pwm = (uint16_t)(led_controls[i].current_brightness * ((float)LED_PWM_MAX / LED_CTRL_BRIGHTNESS_MAX));
-      led->set_bright(i, led_pwm);
-#endif
     }
   }
 }

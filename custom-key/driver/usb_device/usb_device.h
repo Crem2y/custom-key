@@ -1,7 +1,6 @@
 #pragma once
 
 #include <stdint.h>
-#include "uart_log.h"
 
 #include "bsp/board.h"
 #include "tusb.h"
@@ -30,7 +29,7 @@ typedef struct _usb_device_gamepad_t {
 
 enum hid_mode_t {
   HID_MODE_KEYBOARD_MOUSE,
-  HID_MODE_GAMEPAD,
+//  HID_MODE_GAMEPAD,
 };
 
 void usbDevice_init(void);

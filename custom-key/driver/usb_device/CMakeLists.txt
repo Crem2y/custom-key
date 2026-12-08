@@ -10,7 +10,7 @@ target_include_directories(${OUTPUT_STATIC_LIB} PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}
 )
 target_link_libraries(${OUTPUT_STATIC_LIB}
-  uart_log
+  pico_stdlib
   tinyusb_device
   tinyusb_board
 )

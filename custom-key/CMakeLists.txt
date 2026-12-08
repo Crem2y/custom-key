@@ -31,7 +31,7 @@ else()
 endif()
 include(pico_sdk_import.cmake)
 
-project(pico_console_v2 C CXX ASM)
+project(custom_key C CXX ASM)
 
 set(SW_VERSION_MAJOR 1)
 set(SW_VERSION_MINOR 0)
@@ -45,7 +45,6 @@ pico_sdk_init()
 
 add_executable(${PROJECT_NAME}
   src/custom_key.cpp
-  src/test_usb.cpp
 )
 
 add_subdirectory(common)

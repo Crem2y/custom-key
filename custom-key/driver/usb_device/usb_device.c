@@ -69,10 +69,10 @@ static void send_gamepad_report(void) {
     return;
   }
 
-  if(gamepad_pending) {
-    tud_hid_gamepad_report(REPORT_ID_GAMEPAD, gamepad_state.s1_x, gamepad_state.s1_y, gamepad_state.s2_x, 0, gamepad_state.s2_y, 0, gamepad_state.hat, gamepad_state.buttons);
-    gamepad_pending = false;
-  }
+  // if(gamepad_pending) {
+  //   tud_hid_gamepad_report(REPORT_ID_GAMEPAD, gamepad_state.s1_x, gamepad_state.s1_y, gamepad_state.s2_x, 0, gamepad_state.s2_y, 0, gamepad_state.hat, gamepad_state.buttons);
+  //   gamepad_pending = false;
+  // }
 }
 
 static void send_hid_report(void) {
@@ -85,9 +85,9 @@ static void send_hid_report(void) {
     case HID_MODE_KEYBOARD_MOUSE:
       send_keyboard_or_mouse_report();
       break;
-    case HID_MODE_GAMEPAD:
-      send_gamepad_report();
-      break;
+    // case HID_MODE_GAMEPAD:
+    //   send_gamepad_report();
+    //   break;
   }
 }
 

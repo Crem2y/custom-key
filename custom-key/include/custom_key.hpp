@@ -16,6 +16,7 @@
 #include "led_builtin.h"
 #include "system_time.h"
 #include "temp_builtin.h"
+#include "usb_device.h"
 
 // middlewares
 #include "led_control.hpp"
